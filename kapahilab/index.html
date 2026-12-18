@@ -195,6 +195,34 @@ nav .links a:hover,nav .links a:focus-visible{background:var(--g1);color:var(--i
 footer{background:var(--deep);background-image:linear-gradient(100deg,#2b0f2a,#4b1a46);color:#ecd6de;font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 footer b{color:#fff;font-family:Spectral,serif;font-weight:500;font-size:20px}
+
+/* motion */
+@media (prefers-reduced-motion: no-preference){
+html.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+html.anim .rv.in{opacity:1;transform:none}
+html.anim .rv.zoom{transform:scale(.96)}
+html.anim .rv.zoom.in{transform:none}
+.hero h1,.hero .lede,.hero .cta{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .lede{animation-delay:.12s}.hero .cta{animation-delay:.24s}
+.pifig{animation:pop 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
+.pifig img{transition:transform 1.2s ease}
+.pifig:hover img{transform:scale(1.04)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.hero::before{width:520px;height:520px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(194,65,122,.16),transparent 65%);animation:drift 14s ease-in-out infinite alternate}
+.hero::after{width:460px;height:460px;left:-140px;bottom:-200px;background:radial-gradient(circle,rgba(240,96,79,.14),transparent 65%);animation:drift 17s ease-in-out infinite alternate-reverse}
+.hero .wrap{position:relative;z-index:1}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,50px)}}
+html.anim .bars i{transform:scaleY(0);transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+html.anim .bars.in i{transform:none}
+.theme,.feat article,.sys>div,.claims>div,.person .ph{transition:transform .35s ease,box-shadow .35s ease}
+.theme:hover,.feat article:hover,.sys>div:hover,.claims>div:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(122,42,110,.12)}
+.person:hover .ph{transform:translateY(-4px);box-shadow:0 14px 30px rgba(122,42,110,.18)}
+.btn{transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(194,65,122,.25)}
+}
 </style>
 </head>
 <body>
@@ -583,6 +611,28 @@ gEl.addEventListener('click', e => { const b = e.target.closest('button[data-i]'
 document.getElementById('lbClose').addEventListener('click', hide);
 lb.addEventListener('click', e => { if (e.target === lb) hide(); });
 addEventListener('keydown', e => { if (at < 0) return; if (e.key === 'Escape') hide(); if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+}
+
+// Motion: reveal on scroll
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce && 'IntersectionObserver' in window){
+  document.documentElement.classList.add('anim');
+  const groups=[['section h2, section .lede, section > .wrap > .k',0],['.theme',.08],['.sys > div',.08],['.feat article',.08],['.claims > div',.08],['.person',.05],['.nums > div',.08],['.journals span',.03],['.timeline li',.06],['.awards span',.03],['.pubs li',.03],['.gallery figure, .empty > div',.06],['.chips span',.05],['.join .box, .chart, .fig, .arc',0],['.nature > div',.1]];
+  const els=[];
+  for(const [sel,step] of groups){
+    const by=new Map();
+    document.querySelectorAll(sel).forEach(el=>{if(el.closest('.hero'))return;const p=el.parentElement;const i=by.get(p)||0;by.set(p,i+1);el.style.setProperty('--d',Math.min(i*step,.6)+'s');el.classList.add('rv');if(el.matches('.fig,.arc,.chart'))el.classList.add('zoom');els.push(el);});
+  }
+  const bars=document.getElementById('bars');
+  bars.querySelectorAll('i').forEach((b,i)=>b.style.setProperty('--d',(i*.05)+'s'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target===bars)count();}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(el=>io.observe(el)); io.observe(bars);
+  // re-observe items drawn later (filters)
+  new MutationObserver(()=>document.querySelectorAll('.pubs li:not(.rv)').forEach(li=>{li.classList.add('rv','in')})).observe(document.getElementById('pubs'),{childList:true});
+  let counted=false;
+  function count(){if(counted)return;counted=true;document.querySelectorAll('.nums b').forEach(b=>{const m=b.textContent.match(/^([\d,]+)(\+?)$/);if(!m)return;const end=+m[1].replace(/,/g,''),suf=m[2],t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(end*(1-(1-k)**3));b.textContent=v.toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+}
 }
 </script>
 </body>
