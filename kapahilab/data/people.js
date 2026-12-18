@@ -9,8 +9,8 @@ window.PEOPLE = [
   { name: "Dipti Verma", role: "Postdoctoral Scholar", group: "current", photo: "images/people/dipti-verma.jpg", bio: "" },
   { name: "Prerna Aggarwal", role: "Postdoctoral Scholar", group: "current", photo: "", bio: "" },
   { name: "Jyotsna Kawadkar", role: "Postdoctoral Scholar", group: "current", photo: "", bio: "" },
-  { name: "Praveen Singh", role: "Postdoctoral Scholar", group: "current", photo: "", bio: "" },
-  { name: "Steven Jensen", role: "Postdoctoral Scholar", group: "current", photo: "", bio: "" },
+  { name: "Praveen Singh", role: "Postdoctoral Scholar", group: "current", photo: "images/people/praveen-singh.jpg", bio: "" },
+  { name: "Steven Jensen", role: "Postdoctoral Scholar", group: "current", photo: "images/people/steven-jensen.jpg", bio: "" },
   { name: "Lizbeth Enriquez", role: "PhD Scholar", group: "current", photo: "images/people/lizbeth-enriquez.jpg", bio: "" },
   { name: "Zhixin (Alice) Zhang", role: "PhD Scholar", group: "current", photo: "images/people/alice-zhang.jpg", bio: "" }
 ];
