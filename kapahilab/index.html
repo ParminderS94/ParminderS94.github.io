@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapahi Lab</title>
+<meta name="claude:search" content="Website for a biology of aging research lab studying the Reproductive Resilience Hypothesis, sex-specific aging, dietary restriction, mTOR signaling and glycation across worms, flies, mice and humans. Visitors read the research, featured studies with full citations, citation metrics, journals, the principal investigator, lab members and a Lab Life photo gallery. Bright white page with soft blush and lavender gradients and an illustrated evolutionary arc of model organisms. Academic lab homepage.">
+<meta name="description" content="The Kapahi Lab studies why we age and why aging differs between individuals, sexes and species, from worms and flies to mice and humans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141016);--ink:light-dark(#22141f,#f1e9ec);--soft:light-dark(#5f5560,#bcb0b8);
+--plum:light-dark(#4b1a46,#f0c6d6);--deep:#2b0f2a;--coral:#f0604f;--line:light-dark(#efe4e8,#30262d);--card:light-dark(#ffffff,#1c161b);
+--g1:light-dark(#fff3ef,#2a1621);--g2:light-dark(#f3ecff,#1d1730);--g3:light-dark(#eef7ff,#14202b);
+--grad:linear-gradient(100deg,#7a2a6e 0%,#c2417a 50%,#f0604f 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:22px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
+.k{font-size:13.5px;font-weight:600;color:var(--coral);margin-bottom:8px}
+.gtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cite{font-size:14px;color:var(--soft)}
+.cite a{color:var(--plum);font-weight:500}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.btn.solid{background:var(--grad);color:#fff}
+.btn.ghost{border:1.5px solid color-mix(in srgb,var(--plum) 35%,transparent);color:var(--plum)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+nav .brand{font-family:Spectral,serif;font-size:23px;text-decoration:none;margin-right:auto;white-space:nowrap;color:var(--plum)}
+nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;padding:10px 11px;border-radius:8px;font-size:15px;color:var(--soft)}
+nav .links a:hover,nav .links a:focus-visible{background:var(--g1);color:var(--ink)}
+@media(max-width:1100px){nav .wrap{flex-wrap:wrap;gap:0;padding-top:8px}nav .links{width:100%}}
+
+/* hero */
+.hero{background:radial-gradient(60% 80% at 85% 20%,var(--g2) 0%,transparent 70%),radial-gradient(50% 70% at 10% 90%,var(--g1) 0%,transparent 70%),var(--bg);padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,62px);color:var(--plum)}
+.hero .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr)}
+.pifig{margin:0;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(122,42,110,.18);max-width:460px;justify-self:end;width:100%}
+.pifig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.pifig figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(180deg,transparent,rgba(43,15,42,.85));color:#fff;font-size:14.5px}
+.pifig b{display:block;font-family:Spectral,serif;font-weight:500;font-size:24px}
+.pibio{background:linear-gradient(180deg,var(--g1),var(--bg))}
+.arc{width:100%;max-width:760px;height:auto;display:block;margin:24px auto 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.pifig{justify-self:start;max-width:360px}}
+
+/* metrics */
+.metrics{background:linear-gradient(180deg,var(--bg),var(--g2))}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:end}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+.nums b{display:block;font-family:Spectral,serif;font-weight:500;font-size:clamp(36px,4.6vw,56px);line-height:1.1}
+.nums span{font-size:14.5px;color:var(--soft)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 12px}
+.chart h3{font:600 15px Inter,sans-serif;margin:0 0 14px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:180px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bars i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:var(--grad)}
+.bars i.part{opacity:.45}
+.bars small{font-size:11px;color:var(--soft);margin-top:6px;white-space:nowrap}
+.bars em{font-style:normal;font-size:11px;color:var(--soft);margin-bottom:4px}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.journals{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.journals span{font-family:Spectral,serif;font-style:italic;font-size:18px;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+@media(max-width:820px){.mgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.bars .odd small{visibility:hidden}.bars em{display:none}}
+
+/* RRH */
+.rrh{background:linear-gradient(160deg,var(--g1) 0%,var(--bg) 45%,var(--g2) 100%)}
+.rrh h2{color:var(--plum)}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:32px 0}
+.compare figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.compare figure.new{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box}
+.compare svg{width:100%;height:auto;display:block;margin:6px 0 12px}
+.compare figcaption{font-size:15px;color:var(--soft)}
+.compare h3{font-size:21px;margin:0}
+@media(max-width:720px){.compare{grid-template-columns:1fr}}
+.claims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.claims div{background:color-mix(in srgb,var(--card) 80%,transparent);border-radius:16px;padding:20px}
+.claims b{display:block;font-family:Spectral,serif;font-weight:500;font-size:20px;margin-bottom:6px}
+.claims p{font-size:15px;color:var(--soft);margin:0}
+.nature{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:36px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14.5px}
+.paper{background:var(--deep);color:#fff;border-radius:18px;padding:24px;background-image:radial-gradient(120% 90% at 100% 0%,#7a2a6e 0%,transparent 60%)}
+.paper .k{color:#ffb3a8}
+.paper p{color:#f0dbe2}
+@media(max-width:760px){.nature{grid-template-columns:1fr}}
+
+.fig{margin:32px 0;background:#faf8f4;border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2vw,24px);box-shadow:0 20px 50px rgba(122,42,110,.08)}
+.fig img{width:100%;height:auto;border-radius:10px}
+.fig figcaption{font-size:15px;color:#5f5560;margin-top:14px;max-width:none}
+.theme.wide{grid-column:1/-1;border:2px solid transparent;background:linear-gradient(120deg,var(--g1),var(--card) 50%,var(--g2)) padding-box,var(--grad) border-box;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.theme.wide h3{font-size:clamp(24px,2.6vw,32px)}
+.theme.wide ul{margin:0;padding-left:18px;color:var(--soft);font-size:15.5px;display:grid;gap:8px}
+@media(max-width:760px){.theme.wide{grid-template-columns:1fr}}
+/* research */
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:32px}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.theme p{color:var(--soft);font-size:15.5px;margin:0}
+
+/* systems */
+.systems{background:linear-gradient(180deg,var(--bg),var(--g3))}
+.sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.sys div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sys svg{height:64px;width:auto;margin-bottom:12px;color:var(--plum)}
+.sys h3{font-size:20px;margin-bottom:6px}
+.sys p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:860px){.sys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.sys{grid-template-columns:1fr}}
+
+/* featured */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-top:28px}
+.feat article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(122,42,110,.06)}
+.feat .j{font-family:Spectral,serif;font-style:italic;font-size:19px;margin-bottom:6px}
+.feat h3{font-size:19px;line-height:1.25}
+.feat p{font-size:15px;color:var(--soft)}
+.feat .cite{margin-top:auto}
+
+/* PI */
+.pi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.portrait{aspect-ratio:4/5;border-radius:18px;background:var(--grad);color:#fff;display:grid;place-items:center;font-family:Spectral,serif;font-size:72px;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.timeline{list-style:none;padding:0;margin:24px 0 0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 16px 22px;font-size:15.5px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--coral)}
+.timeline li.now::before{background:var(--coral)}
+.timeline b{display:block;font-weight:600}
+.timeline span{color:var(--soft)}
+.awards{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.awards span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+@media(max-width:760px){.pi{grid-template-columns:1fr}}
+
+/* people */
+.people{background:linear-gradient(170deg,var(--g2) 0%,var(--bg) 60%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:22px;margin-top:32px}
+.ph{aspect-ratio:1;border-radius:16px;background:linear-gradient(140deg,var(--g1),var(--g2));border:1px solid var(--line);display:grid;place-items:center;font-family:Spectral,serif;font-size:44px;color:var(--plum);overflow:hidden;margin-bottom:12px}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.person h3{font-size:19px;margin:0 0 2px}
+.person .r{color:var(--coral);font-size:14.5px;font-weight:500}
+.person p{color:var(--soft);font-size:14.5px;margin:6px 0 0}
+.people h4{font:600 15px Inter,sans-serif;color:var(--soft);margin:48px 0 0}
+
+/* pubs */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.tools button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.tools input{font:16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;max-width:360px}
+.pubs{list-style:none;padding:0;margin:24px 0 0}
+.pubs li{display:grid;grid-template-columns:64px minmax(0,1fr) 96px;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.pubs .y{font-family:Spectral,serif;font-size:22px}
+.pubs .t{font-weight:600}
+.pubs .m{color:var(--soft);font-size:14.5px}
+.pubs .m a{color:var(--plum)}
+.pubs .c{font-size:13.5px;color:var(--soft);text-align:right}
+.pubs .c b{display:block;font-family:Spectral,serif;font-weight:500;font-size:20px;color:var(--ink)}
+@media(max-width:600px){.pubs li{grid-template-columns:48px minmax(0,1fr)}.pubs .c{grid-column:2;text-align:left}.pubs .c b{display:inline;font-size:16px}}
+
+/* lab life */
+.life{background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%)}
+.gallery{columns:3 260px;column-gap:16px;margin-top:28px}
+.gallery figure{break-inside:avoid;margin:0 0 16px;background:var(--card);border-radius:14px;overflow:hidden}
+.gallery figure button{all:unset;display:block;width:100%;cursor:zoom-in}
+.gallery figcaption{padding:10px 14px;font-size:14.5px}
+.gallery figcaption small{display:block;color:var(--soft);font-size:13px}
+.empty{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:28px}
+.empty div{aspect-ratio:4/3;border:2px dashed color-mix(in srgb,var(--plum) 28%,transparent);border-radius:14px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--soft);font-size:15px;background:color-mix(in srgb,var(--card) 60%,transparent)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,8,18,.92);display:none;place-items:center;padding:20px}
+.lb.open{display:grid}
+.lb img{max-height:80vh;border-radius:10px}
+.lb p{color:#fff;text-align:center;margin:12px auto 0}
+.lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#2b0f2a;font-size:22px;cursor:pointer}
+
+/* join / footer */
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.join .box{background:var(--deep);background-image:radial-gradient(120% 100% at 100% 0%,#9b3270 0%,transparent 65%);color:#fff;border-radius:18px;padding:28px}
+.join .box p{color:#f0dbe2}
+@media(max-width:760px){.join .wrap{grid-template-columns:1fr}}
+footer{background:var(--deep);background-image:linear-gradient(100deg,#2b0f2a,#4b1a46);color:#ecd6de;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{color:#fff;font-family:Spectral,serif;font-weight:500;font-size:20px}
+
+/* motion */
+@media (prefers-reduced-motion: no-preference){
+html.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+html.anim .rv.in{opacity:1;transform:none}
+html.anim .rv.zoom{transform:scale(.96)}
+html.anim .rv.zoom.in{transform:none}
+.hero h1,.hero .lede,.hero .cta{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .lede{animation-delay:.12s}.hero .cta{animation-delay:.24s}
+.pifig{animation:pop 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
+.pifig img{transition:transform 1.2s ease}
+.pifig:hover img{transform:scale(1.04)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.hero::before{width:520px;height:520px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(194,65,122,.16),transparent 65%);animation:drift 14s ease-in-out infinite alternate}
+.hero::after{width:460px;height:460px;left:-140px;bottom:-200px;background:radial-gradient(circle,rgba(240,96,79,.14),transparent 65%);animation:drift 17s ease-in-out infinite alternate-reverse}
+.hero .wrap{position:relative;z-index:1}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,50px)}}
+html.anim .bars i{transform:scaleY(0);transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+html.anim .bars.in i{transform:none}
+.theme,.feat article,.sys>div,.claims>div,.person .ph{transition:transform .35s ease,box-shadow .35s ease}
+.theme:hover,.feat article:hover,.sys>div:hover,.claims>div:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(122,42,110,.12)}
+.person:hover .ph{transform:translateY(-4px);box-shadow:0 14px 30px rgba(122,42,110,.18)}
+.btn{transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(194,65,122,.25)}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Kapahi Lab</a>
+    <div class="links">
+      <a href="#pi">Pankaj Kapahi</a>
+      <a href="#resilience">Reproductive resilience</a>
+      <a href="#research">Research</a>
+      <a href="#featured">Featured studies</a>
+      <a href="#people">People</a>
+      <a href="#publications">Publications</a>
+      <a href="#lab-life">Lab life</a>
+      <a href="#join">Join us</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Why do we age, and why don't we all age the same way?</h1>
+      <p class="lede">The Kapahi Lab studies how nutrition, nutrient-sensing pathways and reproduction shape aging. We follow these questions from worms and flies to mice and people, using evolutionary biology to understand why aging differs between individuals, sexes and species.</p>
+      <div class="cta">
+        <a class="btn solid" href="#resilience">The Reproductive Resilience Hypothesis</a>
+        <a class="btn ghost" href="#people">Meet the lab</a>
+      </div>
+    </div>
+    <figure class="pifig">
+      <a href="#pi"><img id="piPhoto" src="images/people/pankaj-kapahi-portrait.jpg" alt="Pankaj Kapahi in the lab" width="800" height="1000"></a>
+      <figcaption><b>Pankaj Kapahi, PhD</b><span>Principal Investigator · Professor (Research) of Medicine, Stanford</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band pibio" id="pi">
+  <div class="wrap pi">
+    <div>
+      <h2>About Pankaj Kapahi</h2>
+      <p class="lede">Professor (Research) of Medicine, Endocrinology, Gerontology &amp; Metabolism, Stanford School of Medicine</p>
+      <p>Pankaj Kapahi is an aging researcher who asks why organisms age and why aging differs between individuals, sexes and species. Trained in gerontology with Tom Kirkwood and in Drosophila genetics with Seymour Benzer, he spent two decades as a faculty member at the Buck Institute for Research on Aging, where his lab helped establish the role of TOR signaling and translation control in dietary restriction and lifespan. His lab now takes an evolutionary view of aging, with a growing focus on reproductive and sex-specific aging.</p>
+      <p><a class="btn ghost" href="https://profiles.stanford.edu/pankaj-kapahi">Stanford profile</a></p>
+    </div>
+    <div>
+      <ol class="timeline" style="margin-top:8px">
+        <li class="now"><b>Stanford School of Medicine</b><span>Professor (Research) of Medicine, Endocrinology, Gerontology &amp; Metabolism</span></li>
+        <li><b>Buck Institute for Research on Aging, 2004 onward</b><span>Assistant Professor, then Associate Professor (2010) and Professor (2014); adjunct faculty, UCSF Urology, from 2012</span></li>
+        <li><b>Caltech, 2000 to 2004</b><span>Postdoctoral fellow with Seymour Benzer</span></li>
+        <li><b>UC San Diego, 1999 to 2000</b><span>Postdoctoral fellow with Michael Karin</span></li>
+        <li><b>University of Manchester, PhD 1999</b><span>Gerontology, with Thomas Kirkwood</span></li>
+        <li><b>St George's, University of London, BSc 1995</b><span>Biochemistry with Medical Sciences, first-class honours</span></li>
+      </ol>
+      <h3 style="margin-top:20px">Selected honours</h3>
+      <div class="awards">
+        <span>Glenn/AFAR Award, 2015</span><span>Julie Martin Mid-Career Award, AFAR, 2011</span><span>Nathan Shock New Investigator Award, GSA, 2010</span><span>NIA EUREKA Award, 2010</span><span>Glenn/AFAR Breakthroughs in Gerontology Award, 2006</span><span>Ellison Medical Foundation New Scholar, 2005</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band systems" id="systems">
+  <div class="wrap">
+    <h2>From worms to people</h2>
+    <p class="lede">Aging pathways are conserved across evolution, so we move each question to the system that answers it best.</p>
+    <svg class="arc" viewBox="0 0 640 440" role="img" aria-labelledby="heroT">
+      <title id="heroT">An evolutionary arc linking the lab's four model systems: worm, fly, mouse and human</title>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6f3"/><stop offset=".55" stop-color="#fbe7ef"/><stop offset="1" stop-color="#ebe2fb"/></linearGradient>
+        <linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#7a2a6e"/><stop offset=".5" stop-color="#c2417a"/><stop offset="1" stop-color="#f0604f"/></linearGradient>
+        <linearGradient id="hill" x1="0" x2="1"><stop offset="0" stop-color="#f3d9e4"/><stop offset="1" stop-color="#e2d6f7"/></linearGradient>
+      </defs>
+      <rect width="640" height="440" rx="28" fill="url(#sky)"/>
+      <circle cx="530" cy="92" r="120" fill="#ffffff" opacity=".55"/>
+      <circle cx="530" cy="92" r="64" fill="#ffd9cf" opacity=".7"/>
+      <path d="M0 360 C160 320 320 380 640 330 L640 412 Q640 440 612 440 L28 440 Q0 440 0 412Z" fill="url(#hill)"/>
+      <path d="M0 398 C200 372 420 420 640 386 L640 412 Q640 440 612 440 L28 440 Q0 440 0 412Z" fill="#dccdf0" opacity=".7"/>
+      <path d="M60 330 C140 210 260 150 360 150 C470 150 560 200 600 250" fill="none" stroke="url(#arc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+      <g transform="translate(40 280)">
+        <ellipse cx="46" cy="62" rx="44" ry="6" fill="#c9b3d9" opacity=".6"/>
+        <path d="M6 50 C18 30 30 30 40 44 C50 58 62 58 74 40 C80 32 86 30 90 34" fill="none" stroke="#e88f8a" stroke-width="10" stroke-linecap="round"/>
+        <path d="M6 47 C18 27 30 27 40 41 C50 55 62 55 74 37" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="90" cy="34" r="2" fill="#4b1a46"/>
+        <text x="46" y="90" text-anchor="middle" fill="#4b1a46" font-family="Inter, sans-serif" font-size="15" font-style="italic">C. elegans</text>
+      </g>
+      <g transform="translate(180 150)">
+        <ellipse cx="50" cy="96" rx="40" ry="6" fill="#c9b3d9" opacity=".6"/>
+        <ellipse cx="34" cy="38" rx="26" ry="12" fill="#cfe3f5" opacity=".85" transform="rotate(-28 34 38)"/>
+        <ellipse cx="62" cy="34" rx="26" ry="12" fill="#e4f0fa" opacity=".85" transform="rotate(22 62 34)"/>
+        <ellipse cx="50" cy="60" rx="15" ry="24" fill="#c98a4b"/>
+        <path d="M36 62 h28 M37 70 h26 M39 78 h22" stroke="#5a3418" stroke-width="3"/>
+        <circle cx="50" cy="34" r="12" fill="#b07436"/>
+        <circle cx="42" cy="31" r="6" fill="#d8312a"/><circle cx="58" cy="31" r="6" fill="#d8312a"/>
+        <path d="M38 70 l-14 16 M62 70 l14 16 M38 58 l-16 6 M62 58 l16 6" stroke="#5a3418" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="50" y="124" text-anchor="middle" fill="#4b1a46" font-family="Inter, sans-serif" font-size="15" font-style="italic">Drosophila</text>
+      </g>
+      <g transform="translate(320 170)">
+        <ellipse cx="62" cy="96" rx="58" ry="7" fill="#c9b3d9" opacity=".6"/>
+        <path d="M108 80 C130 84 140 70 128 58" fill="none" stroke="#e8a9a3" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="66" cy="70" rx="44" ry="24" fill="#b9afb8"/>
+        <ellipse cx="62" cy="62" rx="36" ry="12" fill="#d8d0d6"/>
+        <path d="M28 64 C14 66 8 74 10 80 L30 82Z" fill="#b9afb8"/>
+        <circle cx="34" cy="50" r="13" fill="#aaa0a9"/><circle cx="34" cy="50" r="7" fill="#f0b5b0"/>
+        <circle cx="22" cy="68" r="2.6" fill="#2b0f2a"/>
+        <circle cx="9" cy="78" r="3" fill="#f08a85"/>
+        <text x="66" y="124" text-anchor="middle" fill="#4b1a46" font-family="Inter, sans-serif" font-size="15">Mouse</text>
+      </g>
+      <g transform="translate(486 168)">
+        <ellipse cx="60" cy="150" rx="62" ry="8" fill="#c9b3d9" opacity=".6"/>
+        <circle cx="36" cy="30" r="17" fill="#f1c3b5"/>
+        <path d="M18 26 C18 6 54 6 54 26 C56 40 50 50 52 58 L44 44 C40 36 24 36 22 46 L18 58 C20 48 16 40 18 26Z" fill="#7a2f4a"/>
+        <path d="M14 140 L22 64 C24 54 48 54 50 64 L60 140Z" fill="#f0604f"/>
+        <circle cx="88" cy="26" r="16" fill="#d9a08f"/>
+        <path d="M72 22 C72 6 104 6 104 22 C98 16 80 16 72 22Z" fill="#3a1536"/>
+        <rect x="70" y="48" width="36" height="58" rx="14" fill="#7a5fa8"/>
+        <rect x="72" y="100" width="13" height="42" rx="6" fill="#4b1a46"/><rect x="91" y="100" width="13" height="42" rx="6" fill="#4b1a46"/>
+        <text x="60" y="176" text-anchor="middle" fill="#4b1a46" font-family="Inter, sans-serif" font-size="15">Human</text>
+      </g>
+      <text x="40" y="52" fill="#7a2a6e" font-family="Spectral, serif" font-size="22" font-style="italic">Conserved pathways,</text>
+      <text x="40" y="80" fill="#4b1a46" font-family="Spectral, serif" font-size="22" font-style="italic">different ways of aging</text>
+    </svg>
+    <div class="sys">
+      <div>
+        <svg viewBox="0 0 100 64" aria-hidden="true"><path d="M8 44 C22 20 36 20 48 38 C60 56 74 56 88 30" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
+        <h3><em>C. elegans</em></h3><p>Fast genetic screens for lifespan, translation control and stress responses.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 100 64" aria-hidden="true" fill="currentColor"><ellipse cx="38" cy="18" rx="20" ry="8" opacity=".35" transform="rotate(-25 38 18)"/><ellipse cx="62" cy="18" rx="20" ry="8" opacity=".35" transform="rotate(25 62 18)"/><ellipse cx="50" cy="38" rx="11" ry="18"/><circle cx="50" cy="16" r="9"/></svg>
+        <h3><em>Drosophila</em></h3><p>Diet, circadian clocks, reproduction and tissue-specific aging, with deep genetic tools.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 100 64" aria-hidden="true" fill="currentColor"><ellipse cx="54" cy="40" rx="30" ry="17"/><circle cx="28" cy="24" r="9"/><path d="M26 40 L10 46 L28 52Z"/><path d="M82 46 C96 48 98 36 90 30" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        <h3>Mouse</h3><p>Mammalian physiology, postpartum and ovarian aging, and interventions.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 100 64" aria-hidden="true" fill="currentColor"><circle cx="36" cy="12" r="9"/><path d="M24 62 L28 28 C29 22 43 22 44 28 L50 62Z"/><circle cx="66" cy="12" r="9"/><rect x="56" y="24" width="20" height="38" rx="8"/></svg>
+        <h3>Human</h3><p>UK Biobank genetics, Mendelian randomization, multi-omics and clinical pilot trials.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band metrics" aria-labelledby="impactT">
+  <div class="wrap">
+    <h2 id="impactT">Two decades of aging research</h2>
+    <div class="mgrid">
+      <div class="nums">
+        <div><b class="gtext">18,400+</b><span>citations</span></div>
+        <div><b class="gtext">61</b><span>h-index</span></div>
+        <div><b class="gtext">247</b><span>indexed works</span></div>
+        <div><b class="gtext">4</b><span>model systems, worm to human</span></div>
+      </div>
+      <div class="chart">
+        <h3>Citations received each year</h3>
+        <div class="bars" id="bars"></div>
+        <p class="note">Source: OpenAlex, December 2026. 2026 is a partial year.</p>
+      </div>
+    </div>
+    <div class="journals" aria-label="Journals the lab has published in" id="journals"></div>
+  </div>
+</section>
+
+<section class="band rrh" id="resilience">
+  <div class="wrap">
+    <div class="k">Our central idea</div>
+    <h2>The Reproductive Resilience Hypothesis</h2>
+    <p class="lede">Classic aging theory says reproduction and longevity trade off: energy spent on reproduction is taken from maintaining the body. Yet female mammals often outlive males, and queen insects are both the most fertile and the longest-lived members of their colonies. The Reproductive Resilience Hypothesis proposes that when reproductive success depends on surviving long enough to breed, raise young or support kin, evolution favors stronger stress resilience, so reproduction and longevity can rise together.</p>
+
+    <figure class="fig">
+      <img src="images/figures/reproductive-resilience.jpg" alt="Figure: reproductive milestones from early menarche, early first birth, lactation and post-menopause, with their links to disease risk, spanning disposable soma theory and the Reproductive Resilience Hypothesis; and a wheel showing loss of reproductive resilience as a proposed sex-specific hallmark of aging, connected to deregulated nutrient sensing, genomic instability, mitochondrial dysfunction, altered intercellular communication, cellular senescence and chronic inflammation." width="1744" height="982">
+      <figcaption>Reproductive milestones across a woman's life, from early menarche to post-menopause, and their links to later disease. Classic disposable soma and antagonistic pleiotropy theories explain early-life costs; the Reproductive Resilience Hypothesis explains why lactation is protective and why loss of ovarian function accelerates aging. Right: loss of reproductive resilience as a proposed sex-specific hallmark of aging, linked to the established hallmarks. From Singh et al., <em>Cell</em>, 2026.</figcaption>
+    </figure>
+    <div class="claims">
+      <div><b>The ovary is a hub</b><p>The ovary signals to metabolism, bone, immunity and the brain. Menopause is a loss of that coordination, not just the end of estrogen.</p></div>
+      <div><b>A sex-specific hallmark</b><p>Loss of reproductive resilience may be a hallmark of female aging, interacting with DNA damage, inflammation and other aging processes.</p></div>
+      <div><b>History matters</b><p>The timing of puberty, childbirth and menopause shapes later health, so it should be measured, not treated as noise.</p></div>
+      <div><b>Better models</b><p>Aging studies should include females and reproductively experienced animals, not only males or virgin animals.</p></div>
+    </div>
+
+    <div class="nature">
+      <div>
+        <h3>Clues from nature</h3>
+        <div class="chips">
+          <span>Female mammals often outlive males</span>
+          <span>Queen bees and ants: most fertile and longest-lived</span>
+          <span>Naked mole-rat queens</span>
+          <span>Species with heavy paternal care, where males live as long as females</span>
+        </div>
+        <h3 style="margin-top:24px">Evidence in people</h3>
+        <p>Using UK Biobank genetics and Mendelian randomization, we found that earlier menarche and earlier childbirth are linked to faster aging and a higher risk of age-related disease, consistent with antagonistic pleiotropy in humans.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <h2>Our research</h2>
+    <p class="lede">Growth and survival pathways that help an organism early in life can cost it later. We study those trade-offs and ask how diet, metabolism and reproduction set the pace of aging.</p>
+    <div class="themes">
+      <article class="theme wide">
+        <div>
+          <div class="k">Ovary-somatic coupling</div>
+          <h3>How reproductive signals set the pace of aging</h3>
+          <p>The ovary is more than a reproductive organ. It is an endocrine hub whose signals reach the brain, bone, liver, fat, muscle and immune system. We study how ovary-derived signals couple reproductive status to the health of the rest of the body, and what happens when that coupling weakens at menopause.</p>
+        </div>
+        <ul>
+          <li>Map ovary-derived hormones and other secreted factors, and the tissues that respond to them</li>
+          <li>Follow how menarche, pregnancy, lactation and menopause remodel systemic aging in people</li>
+          <li>Test causal links between reproductive traits and age-related disease with human genetics</li>
+          <li>Dissect ovary-to-soma signaling in flies and mice, and look for ways to restore resilience</li>
+        </ul>
+      </article>
+      <article class="theme">
+        <div class="k">Nutrient sensing</div>
+        <h3>mTOR and translation control</h3>
+        <p>In 2004 the lab showed that reducing TOR signaling extends lifespan in Drosophila, one of the first links between this nutrient sensor and aging. Later work showed that the translation repressor 4E-BP is needed for dietary restriction to extend life, and that mTOR drives the senescence-associated secretory phenotype.</p>
+      </article>
+      <article class="theme">
+        <div class="k">Dietary restriction</div>
+        <h3>How eating less protects tissues</h3>
+        <p>We study the mechanisms behind dietary restriction, including muscle fat metabolism, peripheral circadian clocks, eye aging and brain aging, and how individual genetics shape the response, a field we call precision nutrigeroscience.</p>
+      </article>
+      <article class="theme">
+        <div class="k">Brain aging</div>
+        <h3>Neurodegeneration and resilience</h3>
+        <p>We look for pathways that keep the aging brain healthy, such as OXR1, which maintains the retromer under dietary restriction, and neuronal glycogen breakdown, which protects against tauopathy.</p>
+      </article>
+      <article class="theme">
+        <div class="k">Metabolic aging</div>
+        <h3>Glycation, senescence and interventions</h3>
+        <p>Advanced glycation end products and reactive dicarbonyls such as methylglyoxal build up with age. We develop glycation-lowering compounds, test them in mice and in a pilot trial in postmenopausal women, and study their effects on insulin resistance, appetite and senescence.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="featured">
+  <div class="wrap">
+    <h2>Featured studies</h2>
+    <p class="lede">Recent work from the lab, with full citations.</p>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+
+<section class="band people" id="people">
+  <div class="wrap">
+    <h2>People</h2>
+    <p class="lede">The scientists who make the work happen.</p>
+    <div class="grid" id="team"></div>
+    <div id="alumniWrap" hidden><h4>Alumni</h4><div class="grid" id="alumni"></div></div>
+  </div>
+</section>
+
+<section class="band" id="publications">
+  <div class="wrap">
+    <h2>Selected publications</h2>
+    <p class="lede">Key papers with full citations and DOI links. Citation counts from OpenAlex, December 2026. Full list on <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Kapahi+P%5BAuthor%5D&amp;sort=date">PubMed</a> and ORCID <a href="https://orcid.org/0000-0002-5629-4947">0000-0002-5629-4947</a>.</p>
+    <div class="tools">
+      <div role="group" aria-label="Filter by topic" id="filters" style="display:contents"></div>
+      <input id="q" type="search" placeholder="Search titles, authors, journals" aria-label="Search publications">
+    </div>
+    <ul class="pubs" id="pubs"></ul>
+  </div>
+</section>
+
+<section class="band life" id="lab-life">
+  <div class="wrap">
+    <h2>Lab life</h2>
+    <p class="lede">Science is a team sport. Retreats, celebrations, hikes, potlucks and the occasional fly-pushing marathon.</p>
+    <div id="gallery"></div>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="wrap">
+    <div>
+      <h2>Join us</h2>
+      <p class="lede">We welcome computational biologists, geneticists, physiologists and evolutionary biologists. Postdoctoral positions are open for work on brain and ovarian aging, combining human genetics with Drosophila.</p>
+      <p>Graduate and rotation students interested in aging biology are encouraged to get in touch.</p>
+    </div>
+    <div class="box">
+      <h3>Open postdoctoral positions</h3>
+      <p>Computational biology and human genetics, or Drosophila genetics and aging biology.</p>
+      <a class="btn solid" href="https://postdocs.stanford.edu/prospective/opportunities/open-postdoctoral-position-faculty-mentor-pankaj-kapahi">See the posting</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b>Kapahi Lab</b><br>Division of Endocrinology, Gerontology &amp; Metabolism<br>Department of Medicine, Stanford School of Medicine</div>
+    <div>Profile: <a href="https://profiles.stanford.edu/pankaj-kapahi">profiles.stanford.edu/pankaj-kapahi</a><br>ORCID: <a href="https://orcid.org/0000-0002-5629-4947">0000-0002-5629-4947</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+  <button type="button" id="lbClose" aria-label="Close">×</button>
+  <div><img id="lbImg" alt=""><p id="lbCap"></p></div>
+</div>
+
+<script src="data/people.js"></script>
+<script src="data/gallery.js"></script>
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials = n => n.replace(/,.*$/,'').replace(/\(.*?\)/g,'').trim().split(/\s+/).map(w => w[0]).slice(0,2).join('');
+const fmt = n => n.toLocaleString('en-US');
+
+// Citations per year (OpenAlex, Dec 2026)
+const cy = [[2012,560],[2013,610],[2014,696],[2015,716],[2016,751],[2017,706],[2018,803],[2019,872],[2020,1119],[2021,1296],[2022,1288],[2023,1352],[2024,1351],[2025,1377],[2026,1419]];
+const max = Math.max(...cy.map(d => d[1]));
+document.getElementById('bars').innerHTML = cy.map(([y,n],i) => `<div class="${i%2?'odd':''}" title="${y}: ${fmt(n)} citations"><em>${n>=1000?(n/1000).toFixed(1)+'k':n}</em><i class="${y===2026?'part':''}" style="height:${(n/max*82).toFixed(1)}%"></i><small>'${String(y).slice(2)}</small></div>`).join('');
+
+// Journals
+const journals = ['Cell','Nature','Nature Cell Biology','Nature Metabolism','Nature Aging','Nature Communications','Nature Methods','Cell Metabolism','Cell Reports','Current Biology','eLife','PNAS','PLOS Genetics','Aging Cell','GeroScience','npj Aging'];
+document.getElementById('journals').innerHTML = journals.map(j => `<span>${esc(j)}</span>`).join('');
+
+// Publications: a=authors, j=journal, d=doi, c=citations (OpenAlex, Dec 2026), k=topic, f=featured finding
+const pubs = [
+  {y:2026,t:"Why studying females reveals more about aging: the Reproductive Resilience Hypothesis as an evolutionary framework for studying sex-specific aging",a:"Singh P, Tanwar V, Xiang Y, Enriquez Najera L, Austad SN, Kapahi P",j:"Cell",d:"10.1016/j.cell.2026.07.013",k:"Reproduction & sex",f:"Proposes that reproduction and longevity can be linked through resilience, and that loss of reproductive resilience is a sex-specific hallmark of aging."},
+  {y:2026,t:"Reduction of glycation stress as a geroscience intervention: protocol for a pilot randomized controlled trial",a:"Tanwar V, Kapahi P, Newman JC, Stubbs B",j:"npj Aging",d:"10.1038/s41514-026-00373-x",k:"Glycation & metabolism"},
+  {y:2025,t:"Early menarche and childbirth accelerate aging-related outcomes and age-related diseases: evidence for antagonistic pleiotropy in humans",a:"Xiang Y, Tanwar V, Singh P, La Follette L, Narayan VP, Kapahi P",j:"eLife",d:"10.7554/eLife.102447",k:"Reproduction & sex",f:"Human genetics links earlier puberty and earlier childbirth to faster aging and more age-related disease."},
+  {y:2025,t:"Neuronal glycogen breakdown mitigates tauopathy via pentose-phosphate-pathway-mediated oxidative stress reduction",a:"Bar S, Wilson KA, Hilsabeck TAU, Alderfer S, Dammer EB, Burton JB, Shah S, Holtz A, Carrera EM, Beck JN, Chen JH, Kauwe G, Seifar F, Shantaraman A, Tracy TE, Seyfried NT, Schilling B, Ellerby LM, Kapahi P",j:"Nature Metabolism",d:"10.1038/s42255-025-01314-w",k:"Brain aging",f:"Breaking down glycogen in neurons reroutes sugar into the pentose phosphate pathway, lowering oxidative stress and protecting against tau toxicity."},
+  {y:2025,t:"Glycation-lowering compounds inhibit ghrelin signaling to reduce food intake, lower insulin resistance, and extend lifespan",a:"Wimer LA, Kaneshiro KR, Ramirez J, Bose N, Valdearcos M, Shanmugam MM, Farrera DO, Singh P, Beck J, Sellegounder D, Najera LE, Melov S, Ellerby LM, Cho SJ, Newman JC, Koliwad S, Galligan JJ, Kapahi P",j:"Cell Reports",d:"10.1016/j.celrep.2025.116422",k:"Glycation & metabolism",f:"A combination of glycation-lowering compounds curbs appetite through ghrelin, improves insulin sensitivity and extends lifespan in mice."},
+  {y:2025,t:"Methylglyoxal-induced glycation stress promotes aortic stiffening",a:"Singh P, Venkatasubramanian R, Mahoney SA, Darrah MA, Ludwig KR, Zhang A, Kaneshiro K, Najera LE, Wimer L, Shanmugam MM, Morazan E, Galligan JJ, Trujillo MN, Sarpong R, Seals DR, Kapahi P, Clayton ZS",j:"Aging",d:"10.18632/aging.206335",k:"Glycation & metabolism"},
+  {y:2024,t:"Systems biology approaches identify metabolic signatures of dietary lifespan and healthspan across species",a:"Hilsabeck TAU, Narayan VP, Wilson KA, Carrera EM, Raftery D, Promislow D, Brem RB, Campisi J, Kapahi P",j:"Nature Communications",d:"10.1038/s41467-024-52909-y",k:"Dietary restriction"},
+  {y:2024,t:"OXR1 maintains the retromer to delay brain aging under dietary restriction",a:"Wilson KA, Bar S, Dammer EB, Carrera EM, Hodge BA, Hilsabeck TAU, Bons J, Brownridge GW, Beck JN, Rose J, Granath-Panelo M, Nelson CS, Qi G, Gerencser AA, Lan J, Afenjar A, Chawla G, Brem RB, Campeau PM, Bellen HJ, Schilling B, Seyfried NT, Ellerby LM, Kapahi P",j:"Nature Communications",d:"10.1038/s41467-023-44343-3",k:"Brain aging"},
+  {y:2023,t:"Longitudinal fundus imaging and its genome-wide association analysis provide evidence for a human retinal aging clock",a:"Ahadi S, Wilson KA, Babenko B, McLean CY, Bryant D, Pritchard O, Kumar A, Carrera EM, Lamy R, Stewart JM, Varadarajan A, Berndl M, Kapahi P, Bashir A",j:"eLife",d:"10.7554/eLife.82364",k:"Dietary restriction"},
+  {y:2022,t:"Dietary restriction and the transcription factor clock delay eye aging to extend lifespan in Drosophila melanogaster",a:"Hodge BA, Meyerhof GT, Katewa SD, Lian T, Lau C, Bar S, Leung NY, Li M, Li-Kroeger D, Melov S, Schilling B, Montell C, Kapahi P",j:"Nature Communications",d:"10.1038/s41467-022-30975-4",k:"Dietary restriction"},
+  {y:2022,t:"NIH SenNet Consortium to map senescent cells throughout the human lifespan to understand physiological health",a:"SenNet Consortium (incl. Kapahi P)",j:"Nature Aging",d:"10.1038/s43587-022-00326-5",c:148,k:"Glycation & metabolism"},
+  {y:2019,t:"From discoveries in ageing research to therapeutics for healthy ageing",a:"Campisi J, Kapahi P, Lithgow GJ, Melov S, Newman JC, Verdin E",j:"Nature",d:"10.1038/s41586-019-1365-2",c:1496,k:"mTOR & translation"},
+  {y:2018,t:"The role of advanced glycation end products in aging and metabolic diseases: bridging association and causality",a:"Chaudhuri J, Bains Y, Guha S, Kahn A, Hall D, Bose N, Gugliucci A, Kapahi P",j:"Cell Metabolism",d:"10.1016/j.cmet.2018.08.014",c:751,k:"Glycation & metabolism"},
+  {y:2015,t:"MTOR regulates the pro-tumorigenic senescence-associated secretory phenotype by promoting IL1A translation",a:"Laberge RM, Sun Y, Orjalo AV, Patil CK, Freund A, Zhou L, Curran SC, Davalos AR, Wilson-Edell KA, Liu S, Limbad C, Demaria M, Li P, Hubbard GB, Ikeno Y, Javors M, Desprez PY, Benz CC, Kapahi P, Nelson PS, Campisi J",j:"Nature Cell Biology",d:"10.1038/ncb3195",c:1312,k:"mTOR & translation"},
+  {y:2015,t:"Peripheral circadian clocks mediate dietary restriction-dependent changes in lifespan and fat metabolism in Drosophila",a:"Katewa SD, Akagi K, Bose N, Rakshit K, Camarella T, Zheng X, Hall D, Davis S, Nelson CS, Brem RB, Ramanathan A, Sehgal A, Giebultowicz JM, Kapahi P",j:"Cell Metabolism",d:"10.1016/j.cmet.2015.10.014",c:186,k:"Dietary restriction"},
+  {y:2012,t:"Intramyocellular fatty-acid metabolism plays a critical role in mediating responses to dietary restriction in Drosophila melanogaster",a:"Katewa SD, Demontis F, Kolipinski M, Hubbard A, Gill MS, Perrimon N, Melov S, Kapahi P",j:"Cell Metabolism",d:"10.1016/j.cmet.2012.06.005",c:175,k:"Dietary restriction"},
+  {y:2011,t:"Life span extension via eIF4G inhibition is mediated by posttranscriptional remodeling of stress response gene expression in C. elegans",a:"Rogers AN, Chen D, McColl G, Czerwieniec G, Felkey K, Gibson BW, Hubbard A, Melov S, Lithgow GJ, Kapahi P",j:"Cell Metabolism",d:"10.1016/j.cmet.2011.05.010",c:145,k:"mTOR & translation"},
+  {y:2010,t:"With TOR, less is more: a key role for the conserved nutrient-sensing TOR pathway in aging",a:"Kapahi P, Chen D, Rogers AN, Katewa SD, Li PWL, Thomas EL, Kockel L",j:"Cell Metabolism",d:"10.1016/j.cmet.2010.05.001",c:747,k:"mTOR & translation"},
+  {y:2009,t:"4E-BP extends lifespan upon dietary restriction by enhancing mitochondrial activity in Drosophila",a:"Zid BM, Rogers AN, Katewa SD, Vargas MA, Kolipinski MC, Lu TA, Benzer S, Kapahi P",j:"Cell",d:"10.1016/j.cell.2009.07.034",c:601,k:"mTOR & translation"},
+  {y:2006,t:"Inhibition of mRNA translation extends lifespan in Caenorhabditis elegans",a:"Pan KZ, Palter JE, Rogers AN, Olsen A, Chen D, Lithgow GJ, Kapahi P",j:"Aging Cell",d:"10.1111/j.1474-9726.2006.00266.x",c:554,k:"mTOR & translation"},
+  {y:2006,t:"Allocrine modulation of feeding behavior by the sex peptide of Drosophila",a:"Carvalho GB, Kapahi P, Anderson DJ, Benzer S",j:"Current Biology",d:"10.1016/j.cub.2006.02.064",c:363,k:"Reproduction & sex"},
+  {y:2004,t:"Regulation of lifespan in Drosophila by modulation of genes in the TOR signaling pathway",a:"Kapahi P, Zid BM, Harper T, Koslover D, Sapin V, Benzer S",j:"Current Biology",d:"10.1016/j.cub.2004.03.059",c:1513,k:"mTOR & translation"},
+  {y:2000,t:"Anti-inflammatory cyclopentenone prostaglandins are direct inhibitors of IκB kinase",a:"Rossi A, Kapahi P, Natoli G, Takahashi T, Chen Y, Karin M, Santoro MG",j:"Nature",d:"10.1038/47520",c:1428,k:"Glycation & metabolism"},
+  {y:1999,t:"Positive correlation between mammalian life span and cellular resistance to stress",a:"Kapahi P, Boulton ME, Kirkwood TBL",j:"Free Radical Biology and Medicine",d:"10.1016/S0891-5849(98)00323-2",c:349,k:"Reproduction & sex"}
+];
+document.getElementById('feat').innerHTML = pubs.filter(p => p.f).map(p => `<article><div class="j">${esc(p.j)}, ${p.y}</div><h3>${esc(p.t)}</h3><p>${esc(p.f)}</p><div class="cite">${esc(p.a)}. <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a></div></article>`).join('');
+
+const topics = ['All', ...new Set(pubs.map(p => p.k))];
+let cur = 'All', q = '';
+const fEl = document.getElementById('filters'), pEl = document.getElementById('pubs'), qEl = document.getElementById('q');
+const drawPubs = () => {
+  fEl.innerHTML = topics.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === cur}">${esc(t)}</button>`).join('');
+  const s = q.toLowerCase();
+  const rows = pubs.filter(p => (cur === 'All' || p.k === cur) && (!s || (p.t + ' ' + p.a + ' ' + p.j).toLowerCase().includes(s)));
+  pEl.innerHTML = rows.map(p => `<li><div class="y">${p.y}</div><div><div class="t">${esc(p.t)}</div><div class="m">${esc(p.a)}. <em>${esc(p.j)}</em>, ${p.y}. <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a></div></div>${p.c ? `<div class="c"><b>${fmt(p.c)}</b> citations</div>` : '<div></div>'}</li>`).join('') || '<li><div></div><div class="m">No papers match.</div></li>';
+};
+fEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.t; drawPubs(); } });
+qEl.addEventListener('input', () => { q = qEl.value.trim(); drawPubs(); });
+drawPubs();
+addEventListener('claude:export', e => e.detail.setRows('#pubs', pubs.map(p => ({Year:String(p.y),Title:p.t,Authors:p.a,Journal:p.j,DOI:'https://doi.org/'+p.d,Citations:p.c?String(p.c):''}))));
+
+// People
+const people = window.PEOPLE || [];
+const card = p => `<div class="person"><div class="ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : esc(initials(p.name))}</div><h3>${esc(p.name)}</h3><div class="r">${esc(p.role)}</div>${p.bio ? `<p>${esc(p.bio)}</p>` : ''}</div>`;
+document.getElementById('team').innerHTML = people.filter(p => p.group === 'current').map(card).join('');
+const alumni = people.filter(p => p.group === 'alumni');
+if (alumni.length) { document.getElementById('alumni').innerHTML = alumni.map(card).join(''); document.getElementById('alumniWrap').hidden = false; }
+
+// Lab life gallery
+const gal = window.GALLERY || [];
+const gEl = document.getElementById('gallery');
+if (!gal.length) {
+  gEl.innerHTML = `<div class="empty"><div>Lab retreat photos coming soon</div><div>Celebrations and milestones</div><div>Hikes, potlucks and outings</div></div>`;
+} else {
+  gEl.className = 'gallery';
+  gEl.innerHTML = gal.map((g, i) => `<figure><button type="button" data-i="${i}" aria-label="Open photo: ${esc(g.caption)}"><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"></button>${g.caption || g.date ? `<figcaption>${esc(g.caption)}${g.date ? `<small>${esc(g.date)}</small>` : ''}</figcaption>` : ''}</figure>`).join('');
+}
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+let at = -1;
+const show = i => { at = (i + gal.length) % gal.length; const g = gal[at]; lbImg.src = g.src; lbImg.alt = g.caption || ''; lbCap.textContent = g.caption || ''; lb.classList.add('open'); };
+const hide = () => { lb.classList.remove('open'); at = -1; };
+gEl.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) show(+b.dataset.i); });
+document.getElementById('lbClose').addEventListener('click', hide);
+lb.addEventListener('click', e => { if (e.target === lb) hide(); });
+addEventListener('keydown', e => { if (at < 0) return; if (e.key === 'Escape') hide(); if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+}
+
+// Motion: reveal on scroll
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce && 'IntersectionObserver' in window){
+  document.documentElement.classList.add('anim');
+  const groups=[['section h2, section .lede, section > .wrap > .k',0],['.theme',.08],['.sys > div',.08],['.feat article',.08],['.claims > div',.08],['.person',.05],['.nums > div',.08],['.journals span',.03],['.timeline li',.06],['.awards span',.03],['.pubs li',.03],['.gallery figure, .empty > div',.06],['.chips span',.05],['.join .box, .chart, .fig, .arc',0],['.nature > div',.1]];
+  const els=[];
+  for(const [sel,step] of groups){
+    const by=new Map();
+    document.querySelectorAll(sel).forEach(el=>{if(el.closest('.hero'))return;const p=el.parentElement;const i=by.get(p)||0;by.set(p,i+1);el.style.setProperty('--d',Math.min(i*step,.6)+'s');el.classList.add('rv');if(el.matches('.fig,.arc,.chart'))el.classList.add('zoom');els.push(el);});
+  }
+  const bars=document.getElementById('bars');
+  bars.querySelectorAll('i').forEach((b,i)=>b.style.setProperty('--d',(i*.05)+'s'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target===bars)count();}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(el=>io.observe(el)); io.observe(bars);
+  // re-observe items drawn later (filters)
+  new MutationObserver(()=>document.querySelectorAll('.pubs li:not(.rv)').forEach(li=>{li.classList.add('rv','in')})).observe(document.getElementById('pubs'),{childList:true});
+  let counted=false;
+  function count(){if(counted)return;counted=true;document.querySelectorAll('.nums b').forEach(b=>{const m=b.textContent.match(/^([\d,]+)(\+?)$/);if(!m)return;const end=+m[1].replace(/,/g,''),suf=m[2],t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(end*(1-(1-k)**3));b.textContent=v.toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+}
+}
+</script>
+</body>
+</html>
