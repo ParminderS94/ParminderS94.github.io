@@ -1,11 +1,15 @@
 // Lab Life photos. To add one: copy the image into images/lab-life/
-// and add a line below. Newest first. caption and date are optional.
+// and add a line below. Order is the order shown. caption and date are optional.
 // Example:
 //   { src: "images/lab-life/2026-12-holiday-party.jpg", caption: "Holiday party", date: "Dec 2026" },
 window.GALLERY = [
+  { src: "images/lab-life/lab-life-group.jpg", caption: "", date: "" },
+  { src: "images/lab-life/lab-life-14.jpg", caption: "", date: "May 2025" },
+  { src: "images/lab-life/lab-life-15.jpg", caption: "", date: "May 2025" },
+  { src: "images/lab-life/lab-life-16.jpg", caption: "", date: "May 2025" },
+  { src: "images/lab-life/lab-life-03.jpg", caption: "", date: "Aug 2026" },
   { src: "images/lab-life/lab-life-01.jpg", caption: "", date: "Dec 2026" },
   { src: "images/lab-life/lab-life-02.jpg", caption: "", date: "Dec 2026" },
-  { src: "images/lab-life/lab-life-03.jpg", caption: "", date: "Aug 2026" },
   { src: "images/lab-life/lab-life-04.jpg", caption: "", date: "Feb 2026" },
   { src: "images/lab-life/lab-life-05.jpg", caption: "", date: "Jan 2026" },
   { src: "images/lab-life/lab-life-06.jpg", caption: "", date: "Dec 2025" },
@@ -16,9 +20,6 @@ window.GALLERY = [
   { src: "images/lab-life/lab-life-11.jpg", caption: "", date: "Oct 2025" },
   { src: "images/lab-life/lab-life-12.jpg", caption: "", date: "Jul 2025" },
   { src: "images/lab-life/lab-life-13.jpg", caption: "", date: "May 2025" },
-  { src: "images/lab-life/lab-life-14.jpg", caption: "", date: "May 2025" },
-  { src: "images/lab-life/lab-life-15.jpg", caption: "", date: "May 2025" },
-  { src: "images/lab-life/lab-life-16.jpg", caption: "", date: "May 2025" },
   { src: "images/lab-life/lab-life-17.jpg", caption: "", date: "May 2025" },
   { src: "images/lab-life/lab-life-18.jpg", caption: "", date: "Mar 2025" },
   { src: "images/lab-life/lab-life-19.jpg", caption: "", date: "Mar 2025" },
@@ -34,5 +35,4 @@ window.GALLERY = [
   { src: "images/lab-life/lab-life-29.jpg", caption: "", date: "" },
   { src: "images/lab-life/lab-life-30.jpg", caption: "", date: "" },
   { src: "images/lab-life/lab-life-31.jpg", caption: "", date: "" },
-  { src: "images/lab-life/lab-life-32.jpg", caption: "", date: "" },
 ];

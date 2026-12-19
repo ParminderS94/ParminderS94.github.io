@@ -174,8 +174,10 @@ nav .links a:hover,nav .links a:focus-visible{background:var(--g1);color:var(--i
 
 /* lab life */
 .life{background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%)}
-.gallery{columns:3 260px;column-gap:16px;margin-top:28px}
-.gallery figure{break-inside:avoid;margin:0 0 16px;background:var(--card);border-radius:14px;overflow:hidden}
+.gallery{margin-top:28px}
+.gallery .gcols{display:flex;gap:16px;align-items:flex-start}
+.gallery .gcols>div{flex:1;min-width:0}
+.gallery figure{margin:0 0 16px;background:var(--card);border-radius:14px;overflow:hidden}
 .gallery figure button{all:unset;display:block;width:100%;cursor:zoom-in}
 .gallery figcaption{padding:10px 14px;font-size:14.5px}
 .gallery figcaption small{display:block;color:var(--soft);font-size:13px}
@@ -601,7 +603,18 @@ if (!gal.length) {
   gEl.innerHTML = `<div class="empty"><div>Lab retreat photos coming soon</div><div>Celebrations and milestones</div><div>Hikes, potlucks and outings</div></div>`;
 } else {
   gEl.className = 'gallery';
-  gEl.innerHTML = gal.map((g, i) => `<figure><button type="button" data-i="${i}" aria-label="Open photo${g.caption ? ": " + esc(g.caption) : ""}"><img src="${esc(g.src)}" alt="${esc(g.caption || "Kapahi Lab life")}" loading="lazy"></button>${g.caption || g.date ? `<figcaption>${esc(g.caption)}${g.date ? `<small>${esc(g.date)}</small>` : ''}</figcaption>` : ''}</figure>`).join('');
+  const fig = (g, i) => `<figure><button type="button" data-i="${i}" aria-label="Open photo${g.caption ? ": " + esc(g.caption) : ""}"><img src="${esc(g.src)}" alt="${esc(g.caption || "Kapahi Lab life")}" loading="lazy"></button>${g.caption || g.date ? `<figcaption>${esc(g.caption)}${g.date ? `<small>${esc(g.date)}</small>` : ''}</figcaption>` : ''}</figure>`;
+  // First photo is featured full width; the rest fill columns left to right, so the list order reads across rows.
+  let nCols = 0;
+  const renderGal = () => {
+    const n = innerWidth > 900 ? 3 : innerWidth > 560 ? 2 : 1;
+    if (n === nCols) return; nCols = n;
+    const cols = Array.from({length: n}, () => []);
+    gal.slice(1).forEach((g, j) => cols[j % n].push(fig(g, j + 1)));
+    gEl.innerHTML = `<div class="gfeat">${fig(gal[0], 0)}</div><div class="gcols">${cols.map(c => `<div>${c.join('')}</div>`).join('')}</div>`;
+  };
+  renderGal();
+  addEventListener('resize', renderGal);
 }
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
 let at = -1;
