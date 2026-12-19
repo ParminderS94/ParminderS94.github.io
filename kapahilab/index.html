@@ -601,7 +601,7 @@ if (!gal.length) {
   gEl.innerHTML = `<div class="empty"><div>Lab retreat photos coming soon</div><div>Celebrations and milestones</div><div>Hikes, potlucks and outings</div></div>`;
 } else {
   gEl.className = 'gallery';
-  gEl.innerHTML = gal.map((g, i) => `<figure><button type="button" data-i="${i}" aria-label="Open photo: ${esc(g.caption)}"><img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy"></button>${g.caption || g.date ? `<figcaption>${esc(g.caption)}${g.date ? `<small>${esc(g.date)}</small>` : ''}</figcaption>` : ''}</figure>`).join('');
+  gEl.innerHTML = gal.map((g, i) => `<figure><button type="button" data-i="${i}" aria-label="Open photo${g.caption ? ": " + esc(g.caption) : ""}"><img src="${esc(g.src)}" alt="${esc(g.caption || "Kapahi Lab life")}" loading="lazy"></button>${g.caption || g.date ? `<figcaption>${esc(g.caption)}${g.date ? `<small>${esc(g.date)}</small>` : ''}</figcaption>` : ''}</figure>`).join('');
 }
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
 let at = -1;
