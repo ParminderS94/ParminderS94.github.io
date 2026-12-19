@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{--ease:cubic-bezier(.16,.84,.24,1);color-scheme:light dark;
 --bg:light-dark(#ffffff,#141016);--ink:light-dark(#22141f,#f1e9ec);--soft:light-dark(#5f5560,#bcb0b8);
 --plum:light-dark(#4b1a46,#f0c6d6);--deep:#2b0f2a;--coral:#f0604f;--line:light-dark(#efe4e8,#30262d);--card:light-dark(#ffffff,#1c161b);
 --g1:light-dark(#fff3ef,#2a1621);--g2:light-dark(#f3ecff,#1d1730);--g3:light-dark(#eef7ff,#14202b);
@@ -18,7 +18,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.fade .rv{opacity:0;transition:opacity .9s ease var(--d,0s)!important}html.fade .rv.in{opacity:1}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -200,10 +200,47 @@ footer b{color:#fff;font-family:Spectral,serif;font-weight:500;font-size:20px}
 
 /* motion */
 @media (prefers-reduced-motion: no-preference){
-html.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-html.anim .rv.in{opacity:1;transform:none}
-html.anim .rv.zoom{transform:scale(.96)}
-html.anim .rv.zoom.in{transform:none}
+/* reveal effects: each group of elements gets its own entrance */
+html.anim .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s),filter 1s var(--ease) var(--d,0s),clip-path 1.2s var(--ease) var(--d,0s);will-change:transform,opacity}
+html.anim .rv.fx-left{transform:translateX(-70px)}
+html.anim .rv.fx-right{transform:translateX(70px)}
+html.anim .rv.fx-flip{transform:perspective(900px) rotateX(24deg) translateY(40px);transform-origin:50% 0}
+html.anim .rv.fx-pop{transform:scale(.8);filter:blur(8px)}
+html.anim .rv.fx-blur{transform:translateY(24px) scale(.98);filter:blur(14px)}
+html.anim .rv.fx-wipe{transform:translateY(30px)}
+html.anim .rv.fx-wipe>*{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease) var(--d,0s)}
+html.anim .rv.fx-iris{transform:scale(.94)}
+html.anim .rv.fx-iris>img{clip-path:circle(0% at 50% 50%);transition:clip-path 1.6s var(--ease) calc(var(--d,0s) + .15s)}
+html.anim .rv.fx-skew{transform:translateY(50px) skewY(4deg)}
+html.anim .rv.in{opacity:1;transform:none;filter:none}
+html.anim .rv.fx-wipe.in>*{clip-path:inset(0 0 0 0)}
+html.anim .rv.fx-iris.in>img{clip-path:circle(80% at 50% 50%)}
+html.anim .rv.done{transition:transform .3s ease,box-shadow .35s ease;will-change:auto}
+/* gallery photos zoom out inside their wipe */
+html.anim .gallery .rv img{transform:scale(1.25);transition:transform 1.6s var(--ease) var(--d,0s)}
+html.anim .gallery .rv.in img{transform:none}
+/* headings: words rise out of a mask, then a gradient bar sweeps in */
+html.anim h2.split .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+html.anim h2.split .w>span{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform .9s var(--ease) calc(var(--d,0s) + var(--i)*70ms)}
+html.anim h2.split.in .w>span{transform:none}
+html.anim h2.split::after{content:"";display:block;height:4px;width:72px;margin-top:14px;border-radius:4px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease) calc(var(--d,0s) + .35s)}
+html.anim h2.split.in::after{transform:none}
+/* 3D tilt that follows the pointer */
+.tilt.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))!important}
+.tilt.in:hover{--ty:-6px;box-shadow:0 24px 50px rgba(122,42,110,.16)}
+/* scroll progress */
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;z-index:60;pointer-events:none}
+/* shimmering gradient text */
+.gtext{background-size:220% auto;animation:shimmer 6s ease-in-out infinite alternate}
+@keyframes shimmer{from{background-position:0% 50%}to{background-position:100% 50%}}
+/* gentle float on the PI portrait */
+.pifig img{animation:float 7s ease-in-out 1.3s infinite alternate}
+@keyframes float{from{translate:0 0}to{translate:0 -8px}}
+/* featured lab photo drifts with scroll */
+.gfeat img{transform:scale(1.08) translateY(var(--py,0px))}
+html.anim .gallery .gfeat .rv.in img{transform:scale(1.08) translateY(var(--py,0px))}
+html.anim .gallery .gfeat .rv.done img{transition:transform .15s linear}
+html.anim body{overflow-x:clip}
 .hero h1,.hero .lede,.hero .cta{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
 .hero .lede{animation-delay:.12s}.hero .cta{animation-delay:.24s}
 .pifig{animation:pop 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
@@ -628,23 +665,59 @@ addEventListener('keydown', e => { if (at < 0) return; if (e.key === 'Escape') h
 
 // Motion: reveal on scroll
 {
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduce && 'IntersectionObserver' in window){
-  document.documentElement.classList.add('anim');
-  const groups=[['section h2, section .lede, section > .wrap > .k',0],['.theme',.08],['.sys > div',.08],['.feat article',.08],['.claims > div',.08],['.person',.05],['.nums > div',.08],['.journals span',.03],['.timeline li',.06],['.awards span',.03],['.pubs li',.03],['.gallery figure, .empty > div',.06],['.chips span',.05],['.join .box, .chart, .fig, .arc',0],['.nature > div',.1]];
+if('IntersectionObserver' in window){
+  const root=document.documentElement;
+  root.classList.add(reduce?'fade':'anim');
+  // [selector, stagger step, effect]
+  const groups=[
+    ['section .lede, section > .wrap > .k',0,'fx-blur'],
+    ['.sys > div',.1,'fx-flip'],['.theme',.09,'fx-flip'],
+    ['.feat article',.1,'fx-right'],['.claims > div',.1,'fx-left'],
+    ['.person',.05,'fx-pop'],['.nums > div',.1,'fx-pop'],
+    ['.journals span',.03,'fx-pop'],['.chips span',.04,'fx-pop'],['.awards span',.03,'fx-pop'],
+    ['.timeline li',.08,'fx-left'],['.pubs li',.04,'fx-skew'],
+    ['.gallery figure, .empty > div',.07,'fx-wipe'],
+    ['.fig',0,'fx-iris'],['.arc, .chart',0,'fx-blur'],['.join .box',0,'fx-skew'],
+    ['.nature > div',.12,'fx-right'],['.pibio .wrap > div > *:not(h2)',.08,'fx-left']
+  ];
   const els=[];
-  for(const [sel,step] of groups){
+  const add=(el,d,fx)=>{if(el.closest('.hero')||el.classList.contains('rv'))return;el.style.setProperty('--d',d+'s');el.classList.add('rv');if(!reduce&&fx)el.classList.add(fx);els.push(el);};
+  for(const [sel,step,fx] of groups){
     const by=new Map();
-    document.querySelectorAll(sel).forEach(el=>{if(el.closest('.hero'))return;const p=el.parentElement;const i=by.get(p)||0;by.set(p,i+1);el.style.setProperty('--d',Math.min(i*step,.6)+'s');el.classList.add('rv');if(el.matches('.fig,.arc,.chart'))el.classList.add('zoom');els.push(el);});
+    document.querySelectorAll(sel).forEach(el=>{const p=el.parentElement;const i=by.get(p)||0;by.set(p,i+1);add(el,Math.min(i*step,.7),fx);});
   }
+  // headings: split into words
+  document.querySelectorAll('section h2').forEach(h=>{
+    if(!reduce&&!h.children.length){h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');h.classList.add('split');h.setAttribute('aria-label',h.textContent);}
+    h.style.setProperty('--d','0s');els.push(h);if(reduce)h.classList.add('rv');
+  });
   const bars=document.getElementById('bars');
   bars.querySelectorAll('i').forEach((b,i)=>b.style.setProperty('--d',(i*.05)+'s'));
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target===bars)count();}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);if(t===bars)count();if(t.classList.contains('rv')&&!reduce){const dl=parseFloat(getComputedStyle(t).getPropertyValue('--d'))||0;setTimeout(()=>t.classList.add('done'),(dl+1.3)*1000);}}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
   els.forEach(el=>io.observe(el)); io.observe(bars);
-  // re-observe items drawn later (filters)
-  new MutationObserver(()=>document.querySelectorAll('.pubs li:not(.rv)').forEach(li=>{li.classList.add('rv','in')})).observe(document.getElementById('pubs'),{childList:true});
+  // filtered publication lists and re-drawn gallery columns appear at once
+  new MutationObserver(()=>document.querySelectorAll('.pubs li:not(.rv)').forEach(li=>{li.classList.add('rv','in','done')})).observe(document.getElementById('pubs'),{childList:true});
+  new MutationObserver(()=>document.querySelectorAll('.gallery figure:not(.rv)').forEach(f=>{f.classList.add('rv','in','done')})).observe(document.getElementById('gallery'),{childList:true});
   let counted=false;
-  function count(){if(counted)return;counted=true;document.querySelectorAll('.nums b').forEach(b=>{const m=b.textContent.match(/^([\d,]+)(\+?)$/);if(!m)return;const end=+m[1].replace(/,/g,''),suf=m[2],t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(end*(1-(1-k)**3));b.textContent=v.toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+  function count(){if(counted)return;counted=true;document.querySelectorAll('.nums b').forEach(b=>{const m=b.textContent.match(/^([\d,]+)(\+?)$/);if(!m)return;const end=+m[1].replace(/,/g,''),suf=m[2],t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1600),v=Math.round(end*(1-(1-k)**3));b.textContent=v.toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+  if(!reduce){
+    // scroll progress + parallax on the featured lab photo
+    const prog=document.createElement('div');prog.id='prog';document.body.appendChild(prog);
+    let ticking=false;
+    const onScroll=()=>{ticking=false;const h=root.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;
+      const f=document.querySelector('.gfeat img');if(f){const r=f.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const k=(r.top+r.height/2-innerHeight/2)/innerHeight;f.style.setProperty('--py',(k*-40).toFixed(1)+'px');}}};
+    addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+    // pointer tilt on cards (mouse only)
+    if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+      document.querySelectorAll('.theme, .feat article, .sys > div, .claims > div, .nature > div').forEach(c=>{
+        c.classList.add('tilt');
+        c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,m=8*Math.min(1,420/r.width);c.style.setProperty('--ry',(x*m).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*m).toFixed(2)+'deg');});
+        c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});
+      });
+    }
+  }
 }
 }
 </script>
