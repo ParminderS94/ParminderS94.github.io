@@ -262,6 +262,13 @@ html.anim .bars.in i{transform:none}
 .btn{transition:transform .2s ease,box-shadow .2s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(194,65,122,.25)}
 }
+.circ{background:linear-gradient(200deg,var(--g3) 0%,var(--bg) 50%,var(--g1) 100%)}
+.circ h2{color:var(--plum)}
+.circ-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:12px}
+.circ-text p{max-width:60ch}
+.circ-cite{font-size:14.5px;color:var(--soft);border-left:3px solid var(--coral);padding-left:14px;margin-top:20px}
+.circ-fig{margin:0;max-width:560px;justify-self:center}
+@media(max-width:860px){.circ-grid{grid-template-columns:1fr}}
 /* opener: From worms to people as split hero */
 .systems{background:radial-gradient(60% 80% at 85% 20%,var(--g2) 0%,transparent 70%),radial-gradient(50% 70% at 10% 90%,var(--g1) 0%,transparent 70%),var(--bg);padding-top:clamp(28px,4vw,56px)}
 .systems .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);column-gap:clamp(24px,4vw,64px);align-items:center}
@@ -433,6 +440,25 @@ html.anim .bars.in i{transform:none}
   </div>
 </section>
 
+<section class="band circ" id="circadian">
+  <div class="wrap">
+    <div class="k">New in <em>Cell Metabolism</em></div>
+    <h2>Circadian dysregulation as a hallmark of aging</h2>
+    <div class="circ-grid">
+      <div class="circ-text">
+        <p class="lede">Circadian rhythms keep the body's processes on a roughly 24-hour schedule, and they fade with age in organisms from flies to people.</p>
+        <p>When internal clocks drift out of step with light and feeding cues, aging speeds up and lifespan shortens. Interventions that extend lifespan, such as dietary restriction and time-restricted feeding, strengthen circadian function instead.</p>
+        <p>In this review we argue that circadian dysregulation meets all three criteria for a hallmark of aging: it appears during normal aging, making it worse accelerates aging, and restoring it slows aging. It is also tied to every one of the established hallmarks, from genomic instability to deregulated nutrient sensing, which makes the clock a tractable target for healthy aging.</p>
+        <p class="circ-cite">Wilson KA, Hodge BA, Meyerhof GT, Kapahi P. It’s about time: Circadian dysregulation as a hallmark of aging. <em>Cell Metabolism</em> (2026). <a href="https://doi.org/10.1016/j.cmet.2026.11.021">doi:10.1016/j.cmet.2026.11.021</a></p>
+      </div>
+      <figure class="fig circ-fig">
+        <img src="images/figures/circadian-hallmarks.jpg" alt="Figure: a circular diagram with a clock, sun and moon at the centre. The inner ring lists circadian processes, such as DNA damage response rhythmicity, telomerase expression oscillation and oscillating autophagic activity, and the outer ring links each to a hallmark of aging, grouped as primary, antagonistic, integrative and social." width="1200" height="1196" loading="lazy">
+        <figcaption>Each hallmark of aging is shaped by or linked to circadian regulation (inner ring). Adapted from López-Otín et al.; from Wilson et al., <em>Cell Metabolism</em>, 2026.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="band rrh" id="resilience">
   <div class="wrap">
     <div class="k">Our central idea</div>
@@ -593,6 +619,7 @@ document.getElementById('journals').innerHTML = journals.map(j => `<span>${esc(j
 
 // Publications: a=authors, j=journal, d=doi, c=citations (OpenAlex, Dec 2026), k=topic, f=featured finding
 const pubs = [
+  {y:2026,t:"It’s about time: Circadian dysregulation as a hallmark of aging",a:"Wilson KA, Hodge BA, Meyerhof GT, Kapahi P",j:"Cell Metabolism",d:"10.1016/j.cmet.2026.11.021",k:"Circadian rhythms",f:"Argues that circadian dysregulation meets the criteria of a hallmark of aging and is linked to each established hallmark."},
   {y:2026,t:"Why studying females reveals more about aging: the Reproductive Resilience Hypothesis as an evolutionary framework for studying sex-specific aging",a:"Singh P, Tanwar V, Xiang Y, Enriquez Najera L, Austad SN, Kapahi P",j:"Cell",d:"10.1016/j.cell.2026.07.013",k:"Reproduction & sex",f:"Proposes that reproduction and longevity can be linked through resilience, and that loss of reproductive resilience is a sex-specific hallmark of aging."},
   {y:2026,t:"Reduction of glycation stress as a geroscience intervention: protocol for a pilot randomized controlled trial",a:"Tanwar V, Kapahi P, Newman JC, Stubbs B",j:"npj Aging",d:"10.1038/s41514-026-00373-x",k:"Glycation & metabolism"},
   {y:2025,t:"Early menarche and childbirth accelerate aging-related outcomes and age-related diseases: evidence for antagonistic pleiotropy in humans",a:"Xiang Y, Tanwar V, Singh P, La Follette L, Narayan VP, Kapahi P",j:"eLife",d:"10.7554/eLife.102447",k:"Reproduction & sex",f:"Human genetics links earlier puberty and earlier childbirth to faster aging and more age-related disease."},
@@ -688,7 +715,7 @@ if('IntersectionObserver' in window){
     ['.timeline li',.08,'fx-left'],['.pubs li',.04,'fx-skew'],
     ['.gallery figure, .empty > div',.07,'fx-wipe'],
     ['.fig',0,'fx-iris'],['.arc, .chart',0,'fx-blur'],['.join .box',0,'fx-skew'],
-    ['.nature > div',.12,'fx-right'],['.pibio .wrap > div > *:not(h2)',.08,'fx-left']
+    ['.nature > div',.12,'fx-right'],['.circ-text > p',.1,'fx-left'],['.pibio .wrap > div > *:not(h2)',.08,'fx-left']
   ];
   const els=[];
   const add=(el,d,fx)=>{if(el.closest('.hero')||el.classList.contains('rv'))return;el.style.setProperty('--d',d+'s');el.classList.add('rv');if(!reduce&&fx)el.classList.add(fx);els.push(el);};
