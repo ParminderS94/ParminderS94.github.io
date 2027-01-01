@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kapahi Lab</title>
-<meta name="claude:search" content="Website for a biology of aging research lab studying the Reproductive Resilience Hypothesis, sex-specific aging, dietary restriction, mTOR signaling and glycation across worms, flies, mice and humans. Visitors read the research, featured studies with full citations, citation metrics, journals, the principal investigator, lab members and a Lab Life photo gallery. Bright white page with soft blush and lavender gradients and an illustrated evolutionary arc of model organisms. Academic lab homepage.">
-<meta name="description" content="The Kapahi Lab studies why we age and why aging differs between individuals, sexes and species, from worms and flies to mice and humans.">
+<meta name="claude:search" content="Website for a biology of aging research lab studying the Reproductive Resilience Hypothesis, sex-specific aging, dietary restriction, mTOR signaling and glycation across flies, mice and humans. Visitors read the research, featured studies with full citations, citation metrics, journals, the principal investigator, lab members and a Lab Life photo gallery. Bright white page with soft blush and lavender gradients and an illustrated evolutionary arc of model organisms. Academic lab homepage.">
+<meta name="description" content="The Kapahi Lab studies why we age and why aging differs between individuals, sexes and species, from flies to mice and humans.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -117,12 +117,12 @@ nav .links a:hover,nav .links a:focus-visible{background:var(--g1);color:var(--i
 
 /* systems */
 .systems{background:linear-gradient(180deg,var(--bg),var(--g3))}
-.sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .sys div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .sys svg{height:64px;width:auto;margin-bottom:12px;color:var(--plum)}
 .sys h3{font-size:20px;margin-bottom:6px}
 .sys p{font-size:15px;color:var(--soft);margin:0}
-@media(max-width:860px){.sys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.sys{grid-template-columns:1fr}}
 @media(max-width:460px){.sys{grid-template-columns:1fr}}
 
 /* featured */
@@ -269,7 +269,7 @@ html.anim .bars.in i{transform:none}
 .circ-cite{font-size:14.5px;color:var(--soft);border-left:3px solid var(--coral);padding-left:14px;margin-top:20px}
 .circ-fig{margin:0;max-width:560px;justify-self:center}
 @media(max-width:860px){.circ-grid{grid-template-columns:1fr}}
-/* opener: From worms to people as split hero */
+/* opener: From flies to people as split hero */
 .systems{background:radial-gradient(60% 80% at 85% 20%,var(--g2) 0%,transparent 70%),radial-gradient(50% 70% at 10% 90%,var(--g1) 0%,transparent 70%),var(--bg);padding-top:clamp(28px,4vw,56px)}
 .systems .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);column-gap:clamp(24px,4vw,64px);align-items:center}
 .systems .wrap>h2{grid-column:1;grid-row:1;align-self:end;font-size:clamp(40px,5.6vw,72px);line-height:1.04;color:var(--plum)}
@@ -299,10 +299,10 @@ html.anim .bars.in i{transform:none}
 
 <section class="band systems" id="systems">
   <div class="wrap">
-    <h2>From worms to people</h2>
+    <h2>From flies to people</h2>
     <p class="lede">Aging pathways are conserved across evolution, so we move each question to the system that answers it best.</p>
     <svg class="arc" viewBox="0 0 640 440" role="img" aria-labelledby="heroT">
-      <title id="heroT">An evolutionary arc linking the lab's four model systems: worm, fly, mouse and human</title>
+      <title id="heroT">An evolutionary arc linking the lab's three model systems: fly, mouse and human</title>
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6f3"/><stop offset=".55" stop-color="#fbe7ef"/><stop offset="1" stop-color="#ebe2fb"/></linearGradient>
         <linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#7a2a6e"/><stop offset=".5" stop-color="#c2417a"/><stop offset="1" stop-color="#f0604f"/></linearGradient>
@@ -313,15 +313,8 @@ html.anim .bars.in i{transform:none}
       <circle cx="530" cy="92" r="64" fill="#ffd9cf" opacity=".7"/>
       <path d="M0 360 C160 320 320 380 640 330 L640 412 Q640 440 612 440 L28 440 Q0 440 0 412Z" fill="url(#hill)"/>
       <path d="M0 398 C200 372 420 420 640 386 L640 412 Q640 440 612 440 L28 440 Q0 440 0 412Z" fill="#dccdf0" opacity=".7"/>
-      <path d="M60 330 C140 210 260 150 360 150 C470 150 560 200 600 250" fill="none" stroke="url(#arc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
-      <g transform="translate(40 280)">
-        <ellipse cx="46" cy="62" rx="44" ry="6" fill="#c9b3d9" opacity=".6"/>
-        <path d="M6 50 C18 30 30 30 40 44 C50 58 62 58 74 40 C80 32 86 30 90 34" fill="none" stroke="#e88f8a" stroke-width="10" stroke-linecap="round"/>
-        <path d="M6 47 C18 27 30 27 40 41 C50 55 62 55 74 37" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="90" cy="34" r="2" fill="#4b1a46"/>
-        <text x="46" y="90" text-anchor="middle" fill="#4b1a46" font-family="Inter, sans-serif" font-size="15" font-style="italic">C. elegans</text>
-      </g>
-      <g transform="translate(180 150)">
+      <path d="M132 212 C190 160 290 134 380 138 C480 142 560 195 600 250" fill="none" stroke="url(#arc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+      <g transform="translate(60 196)">
         <ellipse cx="50" cy="96" rx="40" ry="6" fill="#c9b3d9" opacity=".6"/>
         <ellipse cx="34" cy="38" rx="26" ry="12" fill="#cfe3f5" opacity=".85" transform="rotate(-28 34 38)"/>
         <ellipse cx="62" cy="34" rx="26" ry="12" fill="#e4f0fa" opacity=".85" transform="rotate(22 62 34)"/>
@@ -332,7 +325,7 @@ html.anim .bars.in i{transform:none}
         <path d="M38 70 l-14 16 M62 70 l14 16 M38 58 l-16 6 M62 58 l16 6" stroke="#5a3418" stroke-width="2.5" stroke-linecap="round"/>
         <text x="50" y="124" text-anchor="middle" fill="#4b1a46" font-family="Inter, sans-serif" font-size="15" font-style="italic">Drosophila</text>
       </g>
-      <g transform="translate(320 170)">
+      <g transform="translate(262 172)">
         <ellipse cx="62" cy="96" rx="58" ry="7" fill="#c9b3d9" opacity=".6"/>
         <path d="M108 80 C130 84 140 70 128 58" fill="none" stroke="#e8a9a3" stroke-width="4" stroke-linecap="round"/>
         <ellipse cx="66" cy="70" rx="44" ry="24" fill="#b9afb8"/>
@@ -359,10 +352,6 @@ html.anim .bars.in i{transform:none}
     </svg>
     <div class="sys">
       <div>
-        <svg viewBox="0 0 100 64" aria-hidden="true"><path d="M8 44 C22 20 36 20 48 38 C60 56 74 56 88 30" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
-        <h3><em>C. elegans</em></h3><p>Fast genetic screens for lifespan, translation control and stress responses.</p>
-      </div>
-      <div>
         <svg viewBox="0 0 100 64" aria-hidden="true" fill="currentColor"><ellipse cx="38" cy="18" rx="20" ry="8" opacity=".35" transform="rotate(-25 38 18)"/><ellipse cx="62" cy="18" rx="20" ry="8" opacity=".35" transform="rotate(25 62 18)"/><ellipse cx="50" cy="38" rx="11" ry="18"/><circle cx="50" cy="16" r="9"/></svg>
         <h3><em>Drosophila</em></h3><p>Diet, circadian clocks, reproduction and tissue-specific aging, with deep genetic tools.</p>
       </div>
@@ -382,7 +371,7 @@ html.anim .bars.in i{transform:none}
   <div class="wrap">
     <div>
       <h1>Why do we age, and why don't we all age the same way?</h1>
-      <p class="lede">The Kapahi Lab studies how nutrition, nutrient-sensing pathways and reproduction shape aging. We follow these questions from worms and flies to mice and people, using evolutionary biology to understand why aging differs between individuals, sexes and species.</p>
+      <p class="lede">The Kapahi Lab studies how nutrition, nutrient-sensing pathways and reproduction shape aging. We follow these questions from flies to mice and people, using evolutionary biology to understand why aging differs between individuals, sexes and species.</p>
       <div class="cta">
         <a class="btn solid" href="#resilience">The Reproductive Resilience Hypothesis</a>
         <a class="btn ghost" href="#people">Meet the lab</a>
@@ -428,7 +417,7 @@ html.anim .bars.in i{transform:none}
         <div><b class="gtext">18,400+</b><span>citations</span></div>
         <div><b class="gtext">61</b><span>h-index</span></div>
         <div><b class="gtext">247</b><span>indexed works</span></div>
-        <div><b class="gtext">4</b><span>model systems, worm to human</span></div>
+        <div><b class="gtext">3</b><span>model systems, fly to human</span></div>
       </div>
       <div class="chart">
         <h3>Citations received each year</h3>
